@@ -7,7 +7,10 @@ import type {
   StockSelection,
 } from "./types";
 
-const BASE = "/api";
+// In dev, Vite proxies "/api" to the backend (see vite.config.ts).
+// In production, set VITE_API_BASE to your deployed backend origin,
+// e.g. "https://your-backend.onrender.com/api".
+const BASE = import.meta.env.VITE_API_BASE ?? "/api";
 
 async function jsonFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {

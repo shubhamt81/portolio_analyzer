@@ -1,0 +1,39 @@
+# Render.com blueprint — deploys both the FastAPI backend and the static
+# frontend from this one repo. Connect the repo in the Render dashboard
+# ("New +" → "Blueprint"), then set the secret env vars noted below.
+#
+# After the first deploy, Render assigns each service a URL. Come back and:
+#   1. Set the frontend's VITE_API_BASE to  <backend-url>/api  and redeploy it.
+#   2. Set the backend's FRONTEND_ORIGIN to the frontend's URL.
+#   3. Set the backend's ANTHROPIC_API_KEY (generate it at console.anthropic.com).
+#      NEVER commit this key to git — it lives only here as a Render secret.
+
+services:
+  - type: web
+    name: overlap-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false            # set manually in the dashboard; never in git
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-5
+      - key: FRONTEND_ORIGIN
+        sync: false            # set to the frontend URL after first deploy
+
+  - type: web
+    name: overlap-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE
+        sync: false            # set to <backend-url>/api after first deploy
+    routes:
+      - type: rewrite
+        source: "/*"
+        destination: "/index.html"

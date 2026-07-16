@@ -92,6 +92,43 @@ backend on port 8000 (see `frontend/vite.config.ts`).
 | `ANTHROPIC_MODEL` | Model to use (default `claude-sonnet-5`) | No |
 | `FRONTEND_ORIGIN` | CORS origin for the frontend | No — defaults to `http://localhost:5173` |
 
+## Push to GitHub
+
+The repo is already committed locally. To publish it under your account:
+
+```bash
+# create the repo first (github.com/new, or `gh repo create`), then:
+git remote add origin https://github.com/shubhamt81/portfolio-overlap-analyzer.git
+git push -u origin main
+```
+
+If a push returns `401`, your saved GitHub credential has expired — refresh it
+with `gh auth login`, or via Git Credential Manager, then push again.
+
+## Deployment
+
+A [`render.yaml`](render.yaml) blueprint is included that deploys **both**
+services from this one repo on [Render](https://render.com):
+
+1. Push the repo to GitHub (above).
+2. In Render: **New +** → **Blueprint** → connect this repo. It reads
+   `render.yaml` and creates the backend (FastAPI) and frontend (static) services.
+3. After the first deploy, set these in each service's **Environment** tab
+   (they're marked `sync: false` so they are never stored in git):
+   - Backend `ANTHROPIC_API_KEY` — **generate your own** at
+     [console.anthropic.com](https://console.anthropic.com) → API Keys. This is
+     the only place the key should ever live. **Never commit it to the repo.**
+   - Backend `FRONTEND_ORIGIN` — the frontend service's URL (for CORS).
+   - Frontend `VITE_API_BASE` — `<backend-url>/api`. Redeploy the frontend
+     after setting it so the value is baked into the build.
+
+The app works **without** the API key (insights fall back to a rule-based
+summary), so you can deploy first and add the key whenever you like.
+
+> Frontend-only hosts (GitHub Pages, plain Netlify/Vercel static) can serve the
+> UI but **not** the Python backend — you still need a backend host (Render,
+> Railway, Fly.io) for `/api`, with `VITE_API_BASE` pointed at it.
+
 ## Extending
 
 - Swap `backend/app/data/funds.json` for a scraper/loader that pulls live
