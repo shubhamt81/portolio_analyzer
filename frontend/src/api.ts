@@ -6,14 +6,17 @@ import type {
   Stock,
   StockSelection,
 } from "./types";
+import { analyzePortfolioLocal, FUNDS, STOCKS } from "./analysis";
+import { buildLocalInsight } from "./insight";
 
-// In dev, Vite proxies "/api" to the backend (see vite.config.ts).
-// In production, set VITE_API_BASE to your deployed backend origin,
-// e.g. "https://your-backend.onrender.com/api".
-const BASE = import.meta.env.VITE_API_BASE ?? "/api";
+// If VITE_API_BASE is set, talk to the Python backend (adds live prices +
+// Claude-powered insights). Otherwise run fully in the browser off the bundled
+// dataset — this is what makes static hosting (GitHub Pages) work.
+const API_BASE = import.meta.env.VITE_API_BASE;
+export const HAS_BACKEND = Boolean(API_BASE);
 
 async function jsonFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, {
+  const res = await fetch(`${API_BASE}${path}`, {
     headers: { "Content-Type": "application/json" },
     ...init,
   });
@@ -24,32 +27,42 @@ async function jsonFetch<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json();
 }
 
-export function fetchFunds(): Promise<Fund[]> {
-  return jsonFetch("/funds");
+export async function fetchFunds(): Promise<Fund[]> {
+  return HAS_BACKEND ? jsonFetch("/funds") : FUNDS;
 }
 
-export function fetchStocks(): Promise<Stock[]> {
-  return jsonFetch("/stocks");
+export async function fetchStocks(): Promise<Stock[]> {
+  return HAS_BACKEND ? jsonFetch("/stocks") : STOCKS;
 }
 
-export function analyzePortfolio(
+export async function analyzePortfolio(
   funds: FundSelection[],
   stocks: StockSelection[],
   totalAmount: number | null
 ): Promise<AnalyzeResponse> {
-  return jsonFetch("/portfolio/analyze", {
-    method: "POST",
-    body: JSON.stringify({ funds, stocks, totalAmount }),
-  });
+  if (HAS_BACKEND) {
+    return jsonFetch("/portfolio/analyze", {
+      method: "POST",
+      body: JSON.stringify({ funds, stocks, totalAmount }),
+    });
+  }
+  return analyzePortfolioLocal(funds, stocks);
 }
 
-export function fetchInsights(
+export async function fetchInsights(
   analysis: AnalyzeResponse,
   funds: FundSelection[],
   stocks: StockSelection[]
 ): Promise<InsightsResponse> {
-  return jsonFetch("/insights", {
-    method: "POST",
-    body: JSON.stringify({ analysis, funds, stocks }),
-  });
+  if (HAS_BACKEND) {
+    return jsonFetch("/insights", {
+      method: "POST",
+      body: JSON.stringify({ analysis, funds, stocks }),
+    });
+  }
+  return {
+    insight: buildLocalInsight(analysis),
+    model: null,
+    isFallback: true,
+  };
 }

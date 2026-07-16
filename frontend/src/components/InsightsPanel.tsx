@@ -68,8 +68,8 @@ export default function InsightsPanel({
 
       {isFallback && insight && (
         <p className="relative z-10 text-xs text-accent-amber mt-4">
-          Running in fallback mode — add ANTHROPIC_API_KEY to backend/.env for
-          full AI-generated analysis.
+          Rule-based analysis. Connect the Claude backend (set VITE_API_BASE with
+          an Anthropic API key) for live, AI-written insights.
         </p>
       )}
     </div>
