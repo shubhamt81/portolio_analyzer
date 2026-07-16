@@ -1,0 +1,317 @@
+[
+  {
+    "id": "ppfcf",
+    "name": "Parag Parikh Flexi Cap Fund",
+    "amc": "PPFAS Mutual Fund",
+    "category": "Flexi Cap",
+    "expenseRatio": 0.63,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "HDFCBANK", "weight": 9.6},
+      {"symbol": "BAJAJHLDNG", "weight": 7.1},
+      {"symbol": "ITC", "weight": 6.8},
+      {"symbol": "ICICIBANK", "weight": 6.2},
+      {"symbol": "TCS", "weight": 4.9},
+      {"symbol": "POWERGRID", "weight": 4.1},
+      {"symbol": "COALINDIA", "weight": 3.8},
+      {"symbol": "BAJAJFINSV", "weight": 3.5},
+      {"symbol": "MARUTI", "weight": 3.0},
+      {"symbol": "SBIN", "weight": 2.6}
+    ]
+  },
+  {
+    "id": "hdfc-flexicap",
+    "name": "HDFC Flexi Cap Fund",
+    "amc": "HDFC Mutual Fund",
+    "category": "Flexi Cap",
+    "expenseRatio": 0.87,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "HDFCBANK", "weight": 8.4},
+      {"symbol": "ICICIBANK", "weight": 7.2},
+      {"symbol": "AXISBANK", "weight": 5.6},
+      {"symbol": "SBIN", "weight": 4.8},
+      {"symbol": "RELIANCE", "weight": 4.3},
+      {"symbol": "SUNPHARMA", "weight": 3.9},
+      {"symbol": "MARUTI", "weight": 3.4},
+      {"symbol": "TATASTEEL", "weight": 3.1},
+      {"symbol": "BHARTIARTL", "weight": 2.9},
+      {"symbol": "HCLTECH", "weight": 2.5}
+    ]
+  },
+  {
+    "id": "sbi-bluechip",
+    "name": "SBI Bluechip Fund",
+    "amc": "SBI Mutual Fund",
+    "category": "Large Cap",
+    "expenseRatio": 0.75,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "HDFCBANK", "weight": 9.1},
+      {"symbol": "ICICIBANK", "weight": 8.0},
+      {"symbol": "RELIANCE", "weight": 6.5},
+      {"symbol": "INFY", "weight": 5.2},
+      {"symbol": "BHARTIARTL", "weight": 4.4},
+      {"symbol": "TCS", "weight": 3.8},
+      {"symbol": "KOTAKBANK", "weight": 3.3},
+      {"symbol": "TITAN", "weight": 2.8},
+      {"symbol": "LT", "weight": 2.6},
+      {"symbol": "ASIANPAINT", "weight": 2.2}
+    ]
+  },
+  {
+    "id": "axis-bluechip",
+    "name": "Axis Bluechip Fund",
+    "amc": "Axis Mutual Fund",
+    "category": "Large Cap",
+    "expenseRatio": 0.65,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "HDFCBANK", "weight": 8.9},
+      {"symbol": "ICICIBANK", "weight": 8.3},
+      {"symbol": "INFY", "weight": 6.7},
+      {"symbol": "BAJFINANCE", "weight": 5.1},
+      {"symbol": "TCS", "weight": 4.6},
+      {"symbol": "AXISBANK", "weight": 4.0},
+      {"symbol": "DMART", "weight": 3.2},
+      {"symbol": "PIDILITIND", "weight": 2.4},
+      {"symbol": "HDFCLIFE", "weight": 2.0},
+      {"symbol": "EICHERMOT", "weight": 1.8}
+    ]
+  },
+  {
+    "id": "mirae-largecap",
+    "name": "Mirae Asset Large Cap Fund",
+    "amc": "Mirae Asset Mutual Fund",
+    "category": "Large Cap",
+    "expenseRatio": 0.55,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "HDFCBANK", "weight": 9.4},
+      {"symbol": "ICICIBANK", "weight": 7.9},
+      {"symbol": "RELIANCE", "weight": 6.9},
+      {"symbol": "INFY", "weight": 5.8},
+      {"symbol": "TCS", "weight": 4.2},
+      {"symbol": "AXISBANK", "weight": 3.7},
+      {"symbol": "BHARTIARTL", "weight": 3.3},
+      {"symbol": "LT", "weight": 2.9},
+      {"symbol": "KOTAKBANK", "weight": 2.5},
+      {"symbol": "MARUTI", "weight": 2.1}
+    ]
+  },
+  {
+    "id": "icici-bluechip",
+    "name": "ICICI Prudential Bluechip Fund",
+    "amc": "ICICI Prudential Mutual Fund",
+    "category": "Large Cap",
+    "expenseRatio": 0.89,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "ICICIBANK", "weight": 9.8},
+      {"symbol": "HDFCBANK", "weight": 8.2},
+      {"symbol": "RELIANCE", "weight": 6.0},
+      {"symbol": "LT", "weight": 4.7},
+      {"symbol": "AXISBANK", "weight": 4.1},
+      {"symbol": "NTPC", "weight": 3.6},
+      {"symbol": "MARUTI", "weight": 3.2},
+      {"symbol": "SBIN", "weight": 2.9},
+      {"symbol": "ITC", "weight": 2.5},
+      {"symbol": "SUNPHARMA", "weight": 2.1}
+    ]
+  },
+  {
+    "id": "kotak-flexicap",
+    "name": "Kotak Flexicap Fund",
+    "amc": "Kotak Mahindra Mutual Fund",
+    "category": "Flexi Cap",
+    "expenseRatio": 0.72,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "HDFCBANK", "weight": 8.7},
+      {"symbol": "ICICIBANK", "weight": 7.5},
+      {"symbol": "INFY", "weight": 5.4},
+      {"symbol": "RELIANCE", "weight": 5.0},
+      {"symbol": "TCS", "weight": 4.0},
+      {"symbol": "BHARTIARTL", "weight": 3.6},
+      {"symbol": "LT", "weight": 3.1},
+      {"symbol": "M&M", "weight": 2.7},
+      {"symbol": "SBIN", "weight": 2.4},
+      {"symbol": "TITAN", "weight": 2.0}
+    ]
+  },
+  {
+    "id": "nippon-largecap",
+    "name": "Nippon India Large Cap Fund",
+    "amc": "Nippon India Mutual Fund",
+    "category": "Large Cap",
+    "expenseRatio": 0.79,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "HDFCBANK", "weight": 8.0},
+      {"symbol": "ICICIBANK", "weight": 7.6},
+      {"symbol": "RELIANCE", "weight": 6.3},
+      {"symbol": "SBIN", "weight": 5.0},
+      {"symbol": "AXISBANK", "weight": 4.2},
+      {"symbol": "INFY", "weight": 3.8},
+      {"symbol": "TATASTEEL", "weight": 3.3},
+      {"symbol": "JSWSTEEL", "weight": 2.9},
+      {"symbol": "NTPC", "weight": 2.5},
+      {"symbol": "COALINDIA", "weight": 2.2}
+    ]
+  },
+  {
+    "id": "quant-active",
+    "name": "Quant Active Fund",
+    "amc": "Quant Mutual Fund",
+    "category": "Multi Cap",
+    "expenseRatio": 0.58,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "RELIANCE", "weight": 8.5},
+      {"symbol": "ADANIENT", "weight": 6.2},
+      {"symbol": "JSWSTEEL", "weight": 5.5},
+      {"symbol": "ICICIBANK", "weight": 4.8},
+      {"symbol": "ONGC", "weight": 4.1},
+      {"symbol": "TATAMOTORS", "weight": 3.7},
+      {"symbol": "COALINDIA", "weight": 3.2},
+      {"symbol": "HDFCBANK", "weight": 2.9},
+      {"symbol": "GRASIM", "weight": 2.4},
+      {"symbol": "SBIN", "weight": 2.0}
+    ]
+  },
+  {
+    "id": "uti-nifty50-index",
+    "name": "UTI Nifty 50 Index Fund",
+    "amc": "UTI Mutual Fund",
+    "category": "Index Fund",
+    "expenseRatio": 0.20,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "HDFCBANK", "weight": 12.9},
+      {"symbol": "ICICIBANK", "weight": 8.7},
+      {"symbol": "RELIANCE", "weight": 8.5},
+      {"symbol": "INFY", "weight": 5.9},
+      {"symbol": "TCS", "weight": 3.9},
+      {"symbol": "BHARTIARTL", "weight": 3.7},
+      {"symbol": "ITC", "weight": 3.4},
+      {"symbol": "LT", "weight": 3.2},
+      {"symbol": "KOTAKBANK", "weight": 2.6},
+      {"symbol": "AXISBANK", "weight": 2.9}
+    ]
+  },
+  {
+    "id": "hdfc-midcap",
+    "name": "HDFC Mid-Cap Opportunities Fund",
+    "amc": "HDFC Mutual Fund",
+    "category": "Mid Cap",
+    "expenseRatio": 0.81,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "POLYCAB", "weight": 4.5},
+      {"symbol": "CUMMINSIND", "weight": 4.0},
+      {"symbol": "COFORGE", "weight": 3.6},
+      {"symbol": "PERSISTENT", "weight": 3.3},
+      {"symbol": "INDUSINDBK", "weight": 3.0},
+      {"symbol": "TATASTEEL", "weight": 2.7},
+      {"symbol": "SBIN", "weight": 2.4},
+      {"symbol": "TATAMOTORS", "weight": 2.2},
+      {"symbol": "HEROMOTOCO", "weight": 1.9},
+      {"symbol": "APOLLOHOSP", "weight": 1.7}
+    ]
+  },
+  {
+    "id": "axis-midcap",
+    "name": "Axis Midcap Fund",
+    "amc": "Axis Mutual Fund",
+    "category": "Mid Cap",
+    "expenseRatio": 0.68,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "PERSISTENT", "weight": 4.2},
+      {"symbol": "COFORGE", "weight": 3.8},
+      {"symbol": "TRENT", "weight": 3.5},
+      {"symbol": "POLYCAB", "weight": 3.1},
+      {"symbol": "CUMMINSIND", "weight": 2.8},
+      {"symbol": "INDUSINDBK", "weight": 2.6},
+      {"symbol": "APOLLOHOSP", "weight": 2.3},
+      {"symbol": "HDFCBANK", "weight": 2.0},
+      {"symbol": "ICICIBANK", "weight": 1.8},
+      {"symbol": "DIVISLAB", "weight": 1.6}
+    ]
+  },
+  {
+    "id": "canara-robeco-bluechip",
+    "name": "Canara Robeco Bluechip Equity Fund",
+    "amc": "Canara Robeco Mutual Fund",
+    "category": "Large Cap",
+    "expenseRatio": 0.60,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "HDFCBANK", "weight": 8.8},
+      {"symbol": "ICICIBANK", "weight": 8.1},
+      {"symbol": "RELIANCE", "weight": 6.6},
+      {"symbol": "INFY", "weight": 5.5},
+      {"symbol": "TCS", "weight": 4.3},
+      {"symbol": "BAJFINANCE", "weight": 3.8},
+      {"symbol": "AXISBANK", "weight": 3.4},
+      {"symbol": "TITAN", "weight": 2.9},
+      {"symbol": "LT", "weight": 2.5},
+      {"symbol": "DIVISLAB", "weight": 2.1}
+    ]
+  },
+  {
+    "id": "sbi-smallcap",
+    "name": "SBI Small Cap Fund",
+    "amc": "SBI Mutual Fund",
+    "category": "Small Cap",
+    "expenseRatio": 0.66,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "CUMMINSIND", "weight": 3.9},
+      {"symbol": "POLYCAB", "weight": 3.4},
+      {"symbol": "COFORGE", "weight": 3.0},
+      {"symbol": "PIDILITIND", "weight": 2.7},
+      {"symbol": "TRENT", "weight": 2.4},
+      {"symbol": "HEROMOTOCO", "weight": 2.1},
+      {"symbol": "PERSISTENT", "weight": 1.9},
+      {"symbol": "APOLLOHOSP", "weight": 1.7},
+      {"symbol": "INDUSINDBK", "weight": 1.5},
+      {"symbol": "GRASIM", "weight": 1.3}
+    ]
+  },
+  {
+    "id": "parag-tax-saver",
+    "name": "Parag Parikh Tax Saver Fund",
+    "amc": "PPFAS Mutual Fund",
+    "category": "ELSS",
+    "expenseRatio": 0.69,
+    "asOfDate": "2026-06-30",
+    "note": "Illustrative holdings based on typical latest disclosed monthly portfolio composition — refresh with live AMC factsheet data for production use.",
+    "holdings": [
+      {"symbol": "HDFCBANK", "weight": 9.0},
+      {"symbol": "ITC", "weight": 6.5},
+      {"symbol": "ICICIBANK", "weight": 5.9},
+      {"symbol": "BAJAJHLDNG", "weight": 5.2},
+      {"symbol": "TCS", "weight": 4.4},
+      {"symbol": "POWERGRID", "weight": 3.7},
+      {"symbol": "COALINDIA", "weight": 3.3},
+      {"symbol": "MARUTI", "weight": 2.8},
+      {"symbol": "SBIN", "weight": 2.4},
+      {"symbol": "BAJAJFINSV", "weight": 2.0}
+    ]
+  }
+]
