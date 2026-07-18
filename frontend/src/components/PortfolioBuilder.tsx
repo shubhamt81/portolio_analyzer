@@ -4,11 +4,12 @@ import clsx from "clsx";
 import type { Fund, FundSelection, Stock, StockSelection } from "../types";
 
 interface KiteConfig {
-  configured: boolean;
+  relayAvailable: boolean;
+  envDefault: boolean;
   connected: boolean;
   loading: boolean;
   note: string | null;
-  onConnect: () => void;
+  onConnect: (creds?: { apiKey: string; apiSecret: string }) => void;
   onPreview: () => void;
 }
 
@@ -142,6 +143,8 @@ export default function PortfolioBuilder({
   const [fundSearch, setFundSearch] = useState("");
   const [stockSearch, setStockSearch] = useState("");
   const [totalAmount, setTotalAmount] = useState("");
+  const [byoKey, setByoKey] = useState("");
+  const [byoSecret, setByoSecret] = useState("");
 
   // Apply holdings imported from Zerodha into the pickers.
   useEffect(() => {
@@ -218,50 +221,110 @@ export default function PortfolioBuilder({
       </motion.div>
 
       {kite && (
-        <div className="glass rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-xl bg-accent-teal/15 text-accent-teal grid place-items-center text-lg shrink-0">
-              ⛃
-            </span>
-            <div>
-              <div className="font-semibold text-sm flex items-center gap-2">
-                Import from Zerodha (Kite)
-                {!kite.configured && (
-                  <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-accent-amber/15 text-accent-amber">
-                    needs backend
-                  </span>
-                )}
-              </div>
-              <div className="text-xs text-base-400 mt-0.5 max-w-md">
-                {kite.note ||
-                  (!kite.configured
-                    ? "Connect a Zerodha account to auto-import your real equity & fund holdings. This runs only with the self-hosted backend — it's off on this live demo."
-                    : kite.connected
-                    ? "Connected — pull your live holdings in one tap."
-                    : "Auto-fill this with your real equity & fund holdings.")}
+        <div className="glass rounded-2xl p-4 sm:p-5 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <span className="w-9 h-9 rounded-xl bg-accent-teal/15 text-accent-teal grid place-items-center text-lg shrink-0">
+                ⛃
+              </span>
+              <div>
+                <div className="font-semibold text-sm flex items-center gap-2 flex-wrap">
+                  Import from Zerodha (Kite)
+                  {!kite.relayAvailable && (
+                    <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-accent-amber/15 text-accent-amber">
+                      needs backend
+                    </span>
+                  )}
+                  {kite.connected && (
+                    <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-accent-teal/15 text-accent-teal">
+                      connected
+                    </span>
+                  )}
+                </div>
+                <div className="text-xs text-base-400 mt-0.5 max-w-md">
+                  {kite.note ||
+                    (!kite.relayAvailable
+                      ? "Connect a Zerodha account to auto-import your real holdings. Live connect needs the self-hosted relay — it's off on this static demo."
+                      : kite.connected
+                      ? "Connected — pull your live holdings in one tap."
+                      : kite.envDefault
+                      ? "Log in with your Zerodha account to import your real holdings. Per session — nothing is stored."
+                      : "Bring your own Kite app: enter your API key & secret, then log in. Used only for this session — never stored.")}
+                </div>
               </div>
             </div>
+            <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto shrink-0">
+              <button
+                onClick={kite.onPreview}
+                disabled={kite.loading}
+                className="w-full sm:w-auto rounded-full bg-accent-teal/90 text-base-950 font-semibold px-5 py-2.5 text-sm hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:hover:scale-100"
+              >
+                {kite.loading ? "Working…" : "Preview with sample data"}
+              </button>
+              {(!kite.relayAvailable || kite.envDefault || kite.connected) && (
+                <button
+                  onClick={() => kite.onConnect()}
+                  disabled={kite.loading}
+                  className="w-full sm:w-auto rounded-full border border-base-600 text-base-200 font-semibold px-5 py-2.5 text-sm hover:border-base-400 active:scale-95 transition-all disabled:opacity-50"
+                >
+                  {!kite.relayAvailable
+                    ? "How to enable live"
+                    : kite.connected
+                    ? "Re-import holdings"
+                    : "Connect Zerodha"}
+                </button>
+              )}
+            </div>
           </div>
-          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto shrink-0">
-            <button
-              onClick={kite.onPreview}
-              disabled={kite.loading}
-              className="w-full sm:w-auto rounded-full bg-accent-teal/90 text-base-950 font-semibold px-5 py-2.5 text-sm hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:hover:scale-100"
-            >
-              {kite.loading ? "Working…" : "Preview with sample data"}
-            </button>
-            <button
-              onClick={kite.onConnect}
-              disabled={kite.loading}
-              className="w-full sm:w-auto rounded-full border border-base-600 text-base-200 font-semibold px-5 py-2.5 text-sm hover:border-base-400 active:scale-95 transition-all disabled:opacity-50"
-            >
-              {!kite.configured
-                ? "How to enable live"
-                : kite.connected
-                ? "Re-import holdings"
-                : "Connect Zerodha"}
-            </button>
-          </div>
+
+          {/* Bring-your-own-key: per-session credentials, no server config */}
+          {kite.relayAvailable && !kite.envDefault && !kite.connected && (
+            <div className="mt-4 pt-4 border-t border-base-800">
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2">
+                <input
+                  value={byoKey}
+                  onChange={(e) => setByoKey(e.target.value)}
+                  placeholder="Kite API key"
+                  className="rounded-xl bg-base-800 border border-base-700 px-4 py-2.5 text-sm outline-none focus:border-accent-teal transition-colors"
+                />
+                <input
+                  value={byoSecret}
+                  onChange={(e) => setByoSecret(e.target.value)}
+                  placeholder="Kite API secret"
+                  type="password"
+                  className="rounded-xl bg-base-800 border border-base-700 px-4 py-2.5 text-sm outline-none focus:border-accent-teal transition-colors"
+                />
+                <button
+                  onClick={() =>
+                    byoKey.trim() &&
+                    byoSecret.trim() &&
+                    kite.onConnect({
+                      apiKey: byoKey.trim(),
+                      apiSecret: byoSecret.trim(),
+                    })
+                  }
+                  disabled={!byoKey.trim() || !byoSecret.trim() || kite.loading}
+                  className="rounded-xl bg-white text-base-950 font-semibold px-5 py-2.5 text-sm hover:scale-105 active:scale-95 transition-transform disabled:opacity-40 disabled:hover:scale-100"
+                >
+                  {kite.loading ? "…" : "Connect"}
+                </button>
+              </div>
+              <p className="text-[11px] text-base-500 mt-2">
+                Create a free app at{" "}
+                <a
+                  href="https://developers.kite.trade/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent-teal hover:underline"
+                >
+                  developers.kite.trade
+                </a>
+                , set its Redirect URL to this backend's{" "}
+                <code className="text-base-300">/api/kite/callback</code>. Your
+                secret only signs this session's login and is never stored.
+              </p>
+            </div>
+          )}
         </div>
       )}
 

@@ -138,34 +138,52 @@ uses only Kite's **free-tier, read-only** account-state endpoints (`holdings`,
 subscription is needed**. There is deliberately **no order placement / trading**
 in this app; it's read-only.
 
-**This feature requires the backend to be running** (the Kite `api_secret` and
-token exchange must stay server-side). On the static GitHub Pages build the
-"Connect Zerodha" button simply doesn't appear.
+**Why a backend is required (even per-session):** two browser walls make a pure
+client-side Kite connection impossible — (1) `api.kite.trade` sends no CORS
+headers, so a browser can't call it directly, and (2) the login→token exchange
+must be signed with your `api_secret`, which can't be exposed in the browser. So
+there is always a small server-side **relay**. On the static GitHub Pages build
+the live connect is off (you still get the "Preview with sample data" demo).
 
-Setup:
-1. Create an app at [developers.kite.trade](https://developers.kite.trade/) to
-   get an `api_key` and `api_secret`.
-2. Set the app's **Redirect URL** to `<backend-url>/api/kite/callback`
-   (e.g. `http://localhost:8000/api/kite/callback` for local dev).
-3. Add to `backend/.env`:
-   ```
-   KITE_API_KEY=...
-   KITE_API_SECRET=...
-   FRONTEND_ORIGIN=<your frontend url>
-   ```
-4. Run the backend, point the frontend at it (`VITE_API_BASE`), and the
-   "Connect Zerodha" card appears in the builder.
+### Per-session connection (nothing baked into the deploy)
+Credentials are supplied **per browser session** and held only in memory — never
+written to disk. Two modes, auto-selected by the UI:
+
+- **Bring your own key** (no server config): the relay is deployed with *no*
+  Kite env vars. Each user creates their own free app at
+  [developers.kite.trade](https://developers.kite.trade/), enters their
+  `api_key` + `api_secret` in the card, and logs in. Used only for that session.
+- **Login-only** (shared app): start the relay with `KITE_API_KEY` /
+  `KITE_API_SECRET` env vars, and users just click **Connect Zerodha** and log
+  in — they never enter a key. Their per-session access token is still their own.
+
+Setup (either mode):
+1. Create an app at [developers.kite.trade](https://developers.kite.trade/).
+2. Set its **Redirect URL** to `<backend-url>/api/kite/callback`
+   (e.g. `http://localhost:8000/api/kite/callback` locally).
+3. Run the backend and point the frontend at it (`VITE_API_BASE`). For
+   login-only mode also set `KITE_API_KEY`/`KITE_API_SECRET` in `backend/.env`;
+   for bring-your-own-key, leave them unset.
+
+How the per-session flow works:
+1. `POST /api/kite/session` with `{apiKey, apiSecret}` (or empty body to use env
+   defaults) → stores creds in memory under an httponly session cookie, returns
+   the Kite login URL.
+2. User logs in on Kite → redirected to `/api/kite/callback?request_token=…` →
+   relay exchanges it (checksum signed with *that session's* secret) → stores
+   the access token in the same session.
+3. `GET /api/kite/portfolio` → fetches holdings and maps them onto our dataset.
 
 Notes / limitations:
-- Kite access tokens **expire daily** (with 2FA) — you reconnect each day you
-  want to import. The app handles the expiry by prompting a reconnect.
+- Kite access tokens **expire daily** (with 2FA) — reconnect each day. The app
+  detects expiry and prompts a reconnect.
 - Overlap decomposition needs each fund's underlying holdings, which we only
-  have for the ~15 schemes in the seed dataset. Imported holdings that match get
-  full analysis; others are imported and listed but flagged as "not in dataset".
+  have for the ~15 schemes in the seed dataset. Matched holdings get full
+  analysis; others are imported and flagged "not in dataset".
 - For split hosting the backend must be served over **HTTPS** (the session
   cookie is `Secure`).
 
-Endpoints: `/api/kite/status`, `/api/kite/login`, `/api/kite/callback`,
+Endpoints: `/api/kite/status`, `/api/kite/session`, `/api/kite/callback`,
 `/api/kite/portfolio`, `/api/kite/logout`.
 
 ## Extending

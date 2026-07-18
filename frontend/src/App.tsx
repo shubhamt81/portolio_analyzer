@@ -13,7 +13,7 @@ import {
   fetchInsights,
   fetchKitePortfolio,
   fetchStocks,
-  kiteLoginUrl,
+  kiteCreateSession,
   kiteStatus,
 } from "./api";
 import { importKiteHoldings } from "./kiteImport";
@@ -42,8 +42,12 @@ export default function App() {
   const [insightFallback, setInsightFallback] = useState(false);
   const [insightLoading, setInsightLoading] = useState(false);
 
-  // Zerodha Kite import
-  const [kite, setKite] = useState({ configured: false, connected: false });
+  // Zerodha Kite import (per-session)
+  const [kite, setKite] = useState({
+    relayAvailable: false,
+    envDefault: false,
+    connected: false,
+  });
   const [kiteLoading, setKiteLoading] = useState(false);
   const [kiteNote, setKiteNote] = useState<string | null>(null);
   const [imported, setImported] = useState<{
@@ -77,8 +81,11 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleConnectKite = async () => {
-    if (!kite.configured) {
+  const handleConnectKite = async (creds?: {
+    apiKey: string;
+    apiSecret: string;
+  }) => {
+    if (!kite.relayAvailable) {
       // Static/no-backend demo: point to the setup docs instead.
       window.open(
         "https://github.com/shubhamt81/portolio_analyzer#zerodha-kite-connect--import-your-real-portfolio-optional",
@@ -93,7 +100,9 @@ export default function App() {
     }
     setKiteLoading(true);
     try {
-      window.location.href = await kiteLoginUrl();
+      // Starts a per-session connection (user's own key, or server env default),
+      // then redirects to the Zerodha login.
+      window.location.href = await kiteCreateSession(creds);
     } catch (e: any) {
       setError(e.message || "Could not start Zerodha login.");
       setKiteLoading(false);
@@ -217,7 +226,8 @@ export default function App() {
           loading={analyzing}
           onAnalyze={handleAnalyze}
           kite={{
-            configured: kite.configured,
+            relayAvailable: kite.relayAvailable,
+            envDefault: kite.envDefault,
             connected: kite.connected,
             loading: kiteLoading,
             note: kiteNote,
