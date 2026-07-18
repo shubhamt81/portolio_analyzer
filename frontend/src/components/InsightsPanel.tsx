@@ -18,7 +18,7 @@ export default function InsightsPanel({
   return (
     <div className="glass rounded-3xl p-6 sm:p-8 relative overflow-hidden">
       <div className="absolute -top-16 -left-16 w-56 h-56 rounded-full bg-accent-violet/20 blur-[80px] pointer-events-none" />
-      <div className="relative z-10 flex items-center justify-between gap-4 mb-4">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
         <div>
           <h3 className="text-lg font-bold flex items-center gap-2">
             <span className="text-gradient">AI</span> Diversification Insight
@@ -30,7 +30,7 @@ export default function InsightsPanel({
         <button
           onClick={onGenerate}
           disabled={loading}
-          className="shrink-0 rounded-full bg-white text-base-950 font-semibold px-5 py-2.5 text-sm hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:hover:scale-100"
+          className="w-full sm:w-auto shrink-0 rounded-full bg-white text-base-950 font-semibold px-5 py-2.5 text-sm hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:hover:scale-100"
         >
           {loading ? "Thinking…" : insight ? "Regenerate" : "Generate insight"}
         </button>

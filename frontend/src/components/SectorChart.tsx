@@ -30,7 +30,7 @@ export default function SectorChart({ data }: { data: SectorAllocation[] }) {
       <p className="text-sm text-base-400 mb-4">
         Where your combined exposure sits across sectors.
       </p>
-      <div className="grid sm:grid-cols-[220px_1fr] gap-6 items-center">
+      <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-6 items-center">
         <div className="h-56">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>

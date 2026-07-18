@@ -23,7 +23,7 @@ export default function StatTile({
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="glass rounded-3xl p-6 sm:p-7 flex flex-col gap-2 relative overflow-hidden"
+      className="glass rounded-3xl p-5 sm:p-7 flex flex-col gap-2 relative overflow-hidden"
     >
       <div
         className="absolute -top-10 -right-10 w-32 h-32 rounded-full opacity-20 blur-2xl"
@@ -34,7 +34,7 @@ export default function StatTile({
       </span>
       <div className="flex items-baseline gap-1 relative z-10">
         <span
-          className="text-5xl sm:text-6xl tracking-tight num-tabular font-extrabold"
+          className="text-4xl sm:text-5xl md:text-6xl tracking-tight num-tabular font-extrabold"
           style={{ color: accent }}
         >
           {value}

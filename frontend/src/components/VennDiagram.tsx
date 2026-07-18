@@ -45,7 +45,7 @@ export default function VennDiagram({
   if (sets.length === 0) return null;
 
   return (
-    <div className="glass rounded-3xl p-6 sm:p-8 grid md:grid-cols-[1.1fr_1fr] gap-8 items-center">
+    <div className="glass rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-8 items-center">
       <div className="relative">
         <svg viewBox="0 0 500 380" className="w-full h-auto">
           {layout.map((c, i) => {

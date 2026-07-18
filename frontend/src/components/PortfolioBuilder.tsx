@@ -188,7 +188,7 @@ export default function PortfolioBuilder({
         </p>
       </motion.div>
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Picker
           title="Mutual Funds"
           description="Search and select the schemes in your portfolio."
@@ -217,21 +217,21 @@ export default function PortfolioBuilder({
         />
       </div>
 
-      <div className="mt-8 glass rounded-3xl p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-4 w-full sm:w-auto">
-          <label className="text-sm text-base-400 whitespace-nowrap">
-            Total investment (₹, optional)
+      <div className="mt-8 glass rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <label className="text-sm text-base-400 shrink-0">
+            Total (₹)
           </label>
           <input
             type="number"
             value={totalAmount}
             onChange={(e) => setTotalAmount(e.target.value)}
-            placeholder="1000000"
-            className="w-40 rounded-xl bg-base-800 border border-base-700 px-4 py-2.5 text-sm outline-none focus:border-accent-violet transition-colors num-tabular"
+            placeholder="1,000,000 (optional)"
+            className="flex-1 min-w-0 sm:w-44 sm:flex-none rounded-xl bg-base-800 border border-base-700 px-4 py-2.5 text-sm outline-none focus:border-accent-violet transition-colors num-tabular"
           />
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto">
           <span
             className={clsx(
               "text-sm num-tabular",
@@ -239,7 +239,7 @@ export default function PortfolioBuilder({
             )}
           >
             {totalPercent.toFixed(1)}% allocated
-            {totalPercent > 100 && " — exceeds 100%"}
+            {totalPercent > 100 && " — over 100%"}
           </span>
           <button
             disabled={!canAnalyze || loading}

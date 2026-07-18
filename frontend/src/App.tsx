@@ -147,7 +147,7 @@ export default function App() {
 
           <VennDiagram sets={analysis.vennSets} regions={analysis.vennRegions} />
 
-          <div className="grid lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <SectorChart data={analysis.sectorAllocation} />
             <InsightsPanel
               insight={insight}
