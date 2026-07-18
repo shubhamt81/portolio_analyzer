@@ -92,7 +92,8 @@ export interface InsightsResponse {
 }
 
 export interface KiteStatus {
-  configured: boolean;
+  relayAvailable: boolean;
+  envDefault: boolean;
   connected: boolean;
 }
 

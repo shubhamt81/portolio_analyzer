@@ -73,16 +73,26 @@ export async function fetchInsights(
 // --- Zerodha Kite (read-only import) — only meaningful with a backend ---
 
 export async function kiteStatus(): Promise<KiteStatus> {
-  if (!HAS_BACKEND) return { configured: false, connected: false };
+  const off = { relayAvailable: false, envDefault: false, connected: false };
+  if (!HAS_BACKEND) return off;
   try {
     return await jsonFetch("/kite/status");
   } catch {
-    return { configured: false, connected: false };
+    return off;
   }
 }
 
-export async function kiteLoginUrl(): Promise<string> {
-  const { loginUrl } = await jsonFetch<{ loginUrl: string }>("/kite/login");
+// Start a per-session connection. Pass the user's own {apiKey, apiSecret} to
+// bring their own Kite app, or omit to use the server's env defaults. Returns
+// the Kite login URL to redirect to.
+export async function kiteCreateSession(creds?: {
+  apiKey: string;
+  apiSecret: string;
+}): Promise<string> {
+  const { loginUrl } = await jsonFetch<{ loginUrl: string }>("/kite/session", {
+    method: "POST",
+    body: JSON.stringify(creds ?? {}),
+  });
   return loginUrl;
 }
 
