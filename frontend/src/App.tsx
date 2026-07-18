@@ -13,9 +13,12 @@ import {
   fetchInsights,
   fetchKitePortfolio,
   fetchStocks,
+  getKiteRelay,
   kiteCreateSession,
   kiteStatus,
+  setKiteRelay,
 } from "./api";
+import KiteConnectModal from "./components/KiteConnectModal";
 import { importKiteHoldings } from "./kiteImport";
 import { SAMPLE_EQUITY, SAMPLE_MF } from "./data/sampleKiteHoldings";
 import type {
@@ -42,7 +45,7 @@ export default function App() {
   const [insightFallback, setInsightFallback] = useState(false);
   const [insightLoading, setInsightLoading] = useState(false);
 
-  // Zerodha Kite import (per-session)
+  // Zerodha Kite import (per-session, via a relay the user points to)
   const [kite, setKite] = useState({
     relayAvailable: false,
     envDefault: false,
@@ -50,6 +53,8 @@ export default function App() {
   });
   const [kiteLoading, setKiteLoading] = useState(false);
   const [kiteNote, setKiteNote] = useState<string | null>(null);
+  const [kiteModalOpen, setKiteModalOpen] = useState(false);
+  const [kiteModalError, setKiteModalError] = useState<string | null>(null);
   const [imported, setImported] = useState<{
     funds: FundSelection[];
     stocks: StockSelection[];
@@ -81,30 +86,37 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleConnectKite = async (creds?: {
+  // "Connect Zerodha" button: re-import if already connected, else open the popup.
+  const handleConnectClick = () => {
+    if (kite.connected) {
+      importFromKite();
+      return;
+    }
+    setKiteModalError(null);
+    setKiteModalOpen(true);
+  };
+
+  // Submitted from the Connect popup: point at the relay, then start the
+  // per-session login (user's own key, or the relay's env default if blank).
+  const handleModalConnect = async (opts: {
+    relayUrl: string;
     apiKey: string;
     apiSecret: string;
   }) => {
-    if (!kite.relayAvailable) {
-      // Static/no-backend demo: point to the setup docs instead.
-      window.open(
-        "https://github.com/shubhamt81/portolio_analyzer#zerodha-kite-connect--import-your-real-portfolio-optional",
-        "_blank",
-        "noopener"
-      );
-      return;
-    }
-    if (kite.connected) {
-      await importFromKite();
-      return;
-    }
+    setKiteRelay(opts.relayUrl);
     setKiteLoading(true);
+    setKiteModalError(null);
     try {
-      // Starts a per-session connection (user's own key, or server env default),
-      // then redirects to the Zerodha login.
+      const creds =
+        opts.apiKey && opts.apiSecret
+          ? { apiKey: opts.apiKey, apiSecret: opts.apiSecret }
+          : undefined;
       window.location.href = await kiteCreateSession(creds);
     } catch (e: any) {
-      setError(e.message || "Could not start Zerodha login.");
+      setKiteModalError(
+        e.message ||
+          "Couldn't reach that relay. Check the URL and that the backend is running."
+      );
       setKiteLoading(false);
     }
   };
@@ -226,12 +238,10 @@ export default function App() {
           loading={analyzing}
           onAnalyze={handleAnalyze}
           kite={{
-            relayAvailable: kite.relayAvailable,
-            envDefault: kite.envDefault,
             connected: kite.connected,
             loading: kiteLoading,
             note: kiteNote,
-            onConnect: handleConnectKite,
+            onConnectClick: handleConnectClick,
             onPreview: handlePreviewKite,
           }}
           imported={imported}
@@ -313,6 +323,16 @@ export default function App() {
         holdings are illustrative and should be refreshed with live AMC
         factsheet data for real decisions.
       </footer>
+
+      <KiteConnectModal
+        open={kiteModalOpen}
+        connecting={kiteLoading}
+        error={kiteModalError}
+        currentRelay={getKiteRelay()}
+        onClose={() => setKiteModalOpen(false)}
+        onConnect={handleModalConnect}
+        onPreview={handlePreviewKite}
+      />
     </div>
   );
 }

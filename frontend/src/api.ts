@@ -17,6 +17,41 @@ import { buildLocalInsight } from "./insight";
 const API_BASE = import.meta.env.VITE_API_BASE;
 export const HAS_BACKEND = Boolean(API_BASE);
 
+// The Kite relay can be a built-in backend (VITE_API_BASE) OR a URL the user
+// enters at runtime in the Connect popup (persisted so it survives the OAuth
+// redirect). This lets the static site connect to any relay the user deploys.
+let kiteRelayBase: string | null =
+  (typeof localStorage !== "undefined" && localStorage.getItem("kiteRelay")) ||
+  (import.meta.env.VITE_API_BASE as string | undefined) ||
+  null;
+
+export function getKiteRelay(): string | null {
+  return kiteRelayBase;
+}
+
+export function setKiteRelay(url: string | null): void {
+  kiteRelayBase = url ? url.replace(/\/+$/, "") : null;
+  try {
+    if (kiteRelayBase) localStorage.setItem("kiteRelay", kiteRelayBase);
+    else localStorage.removeItem("kiteRelay");
+  } catch {
+    /* ignore storage errors */
+  }
+}
+
+async function kiteFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${kiteRelayBase}${path}`, {
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    ...init,
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.detail || `Request failed: ${res.status}`);
+  }
+  return res.json();
+}
+
 async function jsonFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     headers: { "Content-Type": "application/json" },
@@ -74,22 +109,22 @@ export async function fetchInsights(
 
 export async function kiteStatus(): Promise<KiteStatus> {
   const off = { relayAvailable: false, envDefault: false, connected: false };
-  if (!HAS_BACKEND) return off;
+  if (!kiteRelayBase) return off;
   try {
-    return await jsonFetch("/kite/status");
+    return await kiteFetch("/kite/status");
   } catch {
     return off;
   }
 }
 
-// Start a per-session connection. Pass the user's own {apiKey, apiSecret} to
-// bring their own Kite app, or omit to use the server's env defaults. Returns
-// the Kite login URL to redirect to.
+// Start a per-session connection against the current relay. Pass the user's own
+// {apiKey, apiSecret} to bring their own Kite app, or omit to use the relay's
+// env defaults. Returns the Kite login URL to redirect to.
 export async function kiteCreateSession(creds?: {
   apiKey: string;
   apiSecret: string;
 }): Promise<string> {
-  const { loginUrl } = await jsonFetch<{ loginUrl: string }>("/kite/session", {
+  const { loginUrl } = await kiteFetch<{ loginUrl: string }>("/kite/session", {
     method: "POST",
     body: JSON.stringify(creds ?? {}),
   });
@@ -97,5 +132,5 @@ export async function kiteCreateSession(creds?: {
 }
 
 export function fetchKitePortfolio(): Promise<KitePortfolio> {
-  return jsonFetch("/kite/portfolio");
+  return kiteFetch("/kite/portfolio");
 }
