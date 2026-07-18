@@ -216,19 +216,26 @@ export default function PortfolioBuilder({
         </p>
       </motion.div>
 
-      {kite?.configured && (
+      {kite && (
         <div className="glass rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="w-9 h-9 rounded-xl bg-accent-teal/15 text-accent-teal grid place-items-center text-lg shrink-0">
               ⛃
             </span>
             <div>
-              <div className="font-semibold text-sm">
+              <div className="font-semibold text-sm flex items-center gap-2">
                 Import from Zerodha (Kite)
+                {!kite.configured && (
+                  <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-accent-amber/15 text-accent-amber">
+                    needs backend
+                  </span>
+                )}
               </div>
-              <div className="text-xs text-base-400">
+              <div className="text-xs text-base-400 mt-0.5 max-w-md">
                 {kite.note ||
-                  (kite.connected
+                  (!kite.configured
+                    ? "Connect a Zerodha account to auto-import your real equity & fund holdings. This runs only with the self-hosted backend — it's off on this live demo."
+                    : kite.connected
                     ? "Connected — pull your live holdings in one tap."
                     : "Auto-fill this with your real equity & fund holdings.")}
               </div>
@@ -241,6 +248,8 @@ export default function PortfolioBuilder({
           >
             {kite.loading
               ? "Working…"
+              : !kite.configured
+              ? "How to enable"
               : kite.connected
               ? "Re-import holdings"
               : "Connect Zerodha"}

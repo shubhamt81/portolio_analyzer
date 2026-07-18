@@ -76,6 +76,15 @@ export default function App() {
   }, []);
 
   const handleConnectKite = async () => {
+    if (!kite.configured) {
+      // Static/no-backend demo: point to the setup docs instead.
+      window.open(
+        "https://github.com/shubhamt81/portolio_analyzer#zerodha-kite-connect--import-your-real-portfolio-optional",
+        "_blank",
+        "noopener"
+      );
+      return;
+    }
     if (kite.connected) {
       await importFromKite();
       return;
