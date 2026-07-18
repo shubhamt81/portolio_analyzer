@@ -1,7 +1,15 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import clsx from "clsx";
 import type { Fund, FundSelection, Stock, StockSelection } from "../types";
+
+interface KiteConfig {
+  configured: boolean;
+  connected: boolean;
+  loading: boolean;
+  note: string | null;
+  onConnect: () => void;
+}
 
 interface Props {
   funds: Fund[];
@@ -12,6 +20,12 @@ interface Props {
     stocks: StockSelection[],
     totalAmount: number | null
   ) => void;
+  kite?: KiteConfig;
+  imported?: {
+    funds: FundSelection[];
+    stocks: StockSelection[];
+    nonce: number;
+  } | null;
 }
 
 function Picker<T extends { key: string; title: string; subtitle: string }>({
@@ -115,6 +129,8 @@ export default function PortfolioBuilder({
   stocks,
   loading,
   onAnalyze,
+  kite,
+  imported,
 }: Props) {
   const [selectedFunds, setSelectedFunds] = useState<Record<string, number>>(
     {}
@@ -125,6 +141,18 @@ export default function PortfolioBuilder({
   const [fundSearch, setFundSearch] = useState("");
   const [stockSearch, setStockSearch] = useState("");
   const [totalAmount, setTotalAmount] = useState("");
+
+  // Apply holdings imported from Zerodha into the pickers.
+  useEffect(() => {
+    if (!imported) return;
+    setSelectedFunds(
+      Object.fromEntries(imported.funds.map((f) => [f.fundId, f.allocationPercent]))
+    );
+    setSelectedStocks(
+      Object.fromEntries(imported.stocks.map((s) => [s.symbol, s.allocationPercent]))
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [imported?.nonce]);
 
   const fundItems = useMemo(
     () =>
@@ -187,6 +215,38 @@ export default function PortfolioBuilder({
           allocation percentage to each, and we'll do the rest.
         </p>
       </motion.div>
+
+      {kite?.configured && (
+        <div className="glass rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="w-9 h-9 rounded-xl bg-accent-teal/15 text-accent-teal grid place-items-center text-lg shrink-0">
+              ⛃
+            </span>
+            <div>
+              <div className="font-semibold text-sm">
+                Import from Zerodha (Kite)
+              </div>
+              <div className="text-xs text-base-400">
+                {kite.note ||
+                  (kite.connected
+                    ? "Connected — pull your live holdings in one tap."
+                    : "Auto-fill this with your real equity & fund holdings.")}
+              </div>
+            </div>
+          </div>
+          <button
+            onClick={kite.onConnect}
+            disabled={kite.loading}
+            className="w-full sm:w-auto shrink-0 rounded-full bg-accent-teal/90 text-base-950 font-semibold px-5 py-2.5 text-sm hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:hover:scale-100"
+          >
+            {kite.loading
+              ? "Working…"
+              : kite.connected
+              ? "Re-import holdings"
+              : "Connect Zerodha"}
+          </button>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Picker

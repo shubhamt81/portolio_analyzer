@@ -3,6 +3,8 @@ import type {
   Fund,
   FundSelection,
   InsightsResponse,
+  KitePortfolio,
+  KiteStatus,
   Stock,
   StockSelection,
 } from "./types";
@@ -18,6 +20,7 @@ export const HAS_BACKEND = Boolean(API_BASE);
 async function jsonFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     headers: { "Content-Type": "application/json" },
+    credentials: "include", // send the Kite session cookie on cross-origin calls
     ...init,
   });
   if (!res.ok) {
@@ -65,4 +68,24 @@ export async function fetchInsights(
     model: null,
     isFallback: true,
   };
+}
+
+// --- Zerodha Kite (read-only import) — only meaningful with a backend ---
+
+export async function kiteStatus(): Promise<KiteStatus> {
+  if (!HAS_BACKEND) return { configured: false, connected: false };
+  try {
+    return await jsonFetch("/kite/status");
+  } catch {
+    return { configured: false, connected: false };
+  }
+}
+
+export async function kiteLoginUrl(): Promise<string> {
+  const { loginUrl } = await jsonFetch<{ loginUrl: string }>("/kite/login");
+  return loginUrl;
+}
+
+export function fetchKitePortfolio(): Promise<KitePortfolio> {
+  return jsonFetch("/kite/portfolio");
 }

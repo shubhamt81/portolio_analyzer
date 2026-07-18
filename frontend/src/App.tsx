@@ -7,7 +7,15 @@ import VennDiagram from "./components/VennDiagram";
 import SectorChart from "./components/SectorChart";
 import ExposureTable from "./components/ExposureTable";
 import InsightsPanel from "./components/InsightsPanel";
-import { analyzePortfolio, fetchFunds, fetchInsights, fetchStocks } from "./api";
+import {
+  analyzePortfolio,
+  fetchFunds,
+  fetchInsights,
+  fetchKitePortfolio,
+  fetchStocks,
+  kiteLoginUrl,
+  kiteStatus,
+} from "./api";
 import type {
   AnalyzeResponse,
   Fund,
@@ -32,13 +40,96 @@ export default function App() {
   const [insightFallback, setInsightFallback] = useState(false);
   const [insightLoading, setInsightLoading] = useState(false);
 
+  // Zerodha Kite import
+  const [kite, setKite] = useState({ configured: false, connected: false });
+  const [kiteLoading, setKiteLoading] = useState(false);
+  const [kiteNote, setKiteNote] = useState<string | null>(null);
+  const [imported, setImported] = useState<{
+    funds: FundSelection[];
+    stocks: StockSelection[];
+    nonce: number;
+  } | null>(null);
+
   const builderRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     fetchFunds().then(setFunds).catch(() => setError("Could not load funds."));
     fetchStocks().then(setStocks).catch(() => setError("Could not load stocks."));
+    kiteStatus().then(setKite).catch(() => {});
   }, []);
+
+  // Handle the redirect back from Kite login (?kite=connected|error).
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const flag = params.get("kite");
+    if (!flag) return;
+    window.history.replaceState({}, "", window.location.pathname);
+    if (flag === "error") {
+      setError("Zerodha connection failed or was cancelled. Please try again.");
+      return;
+    }
+    if (flag === "connected") {
+      importFromKite();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleConnectKite = async () => {
+    if (kite.connected) {
+      await importFromKite();
+      return;
+    }
+    setKiteLoading(true);
+    try {
+      window.location.href = await kiteLoginUrl();
+    } catch (e: any) {
+      setError(e.message || "Could not start Zerodha login.");
+      setKiteLoading(false);
+    }
+  };
+
+  const importFromKite = async () => {
+    setKiteLoading(true);
+    setError(null);
+    try {
+      const p = await fetchKitePortfolio();
+      setKite((k) => ({ ...k, connected: true }));
+      const fundSel: FundSelection[] = p.funds.map((f) => ({
+        fundId: f.fundId,
+        allocationPercent: f.allocationPercent,
+      }));
+      const stockSel: StockSelection[] = p.stocks.map((s) => ({
+        symbol: s.symbol,
+        allocationPercent: s.allocationPercent,
+      }));
+      setImported({ funds: fundSel, stocks: stockSel, nonce: Date.now() });
+
+      const unmatched = p.unmatchedFunds.length + p.unmatchedStocks.length;
+      setKiteNote(
+        `Imported ${fundSel.length} funds + ${stockSel.length} stocks ` +
+          `(${p.coveragePercent}% of ₹${p.totalValue.toLocaleString("en-IN")}). ` +
+          (unmatched
+            ? `${unmatched} holding(s) aren't in our dataset and were skipped.`
+            : "")
+      );
+
+      if (fundSel.length || stockSel.length) {
+        handleAnalyze(fundSel, stockSel, p.totalValue);
+      } else {
+        setKiteNote(
+          "Connected, but none of your holdings match our dataset yet, so there's nothing to decompose."
+        );
+      }
+    } catch (e: any) {
+      if (String(e.message).includes("expired") || String(e.message).includes("connected")) {
+        setKite((k) => ({ ...k, connected: false }));
+      }
+      setError(e.message || "Could not import your Zerodha holdings.");
+    } finally {
+      setKiteLoading(false);
+    }
+  };
 
   const handleAnalyze = async (
     fundSel: FundSelection[],
@@ -89,6 +180,14 @@ export default function App() {
           stocks={stocks}
           loading={analyzing}
           onAnalyze={handleAnalyze}
+          kite={{
+            configured: kite.configured,
+            connected: kite.connected,
+            loading: kiteLoading,
+            note: kiteNote,
+            onConnect: handleConnectKite,
+          }}
+          imported={imported}
         />
       </div>
 

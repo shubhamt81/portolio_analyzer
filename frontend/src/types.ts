@@ -90,3 +90,19 @@ export interface InsightsResponse {
   model: string | null;
   isFallback: boolean;
 }
+
+export interface KiteStatus {
+  configured: boolean;
+  connected: boolean;
+}
+
+export interface KitePortfolio {
+  connected: boolean;
+  totalValue: number;
+  matchedValue: number;
+  coveragePercent: number;
+  funds: { fundId: string; name: string; value: number; allocationPercent: number }[];
+  stocks: { symbol: string; name: string; value: number; allocationPercent: number }[];
+  unmatchedFunds: { name: string; value: number; allocationPercent: number }[];
+  unmatchedStocks: { symbol: string; value: number; allocationPercent: number }[];
+}

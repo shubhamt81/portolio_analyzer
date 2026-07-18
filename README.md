@@ -129,6 +129,45 @@ summary), so you can deploy first and add the key whenever you like.
 > UI but **not** the Python backend — you still need a backend host (Render,
 > Railway, Fly.io) for `/api`, with `VITE_API_BASE` pointed at it.
 
+## Zerodha Kite Connect — import your real portfolio (optional)
+
+Instead of picking funds/stocks by hand, you can connect a Zerodha account and
+auto-import your actual holdings, then run the overlap analysis on them. This
+uses only Kite's **free-tier, read-only** account-state endpoints (`holdings`,
+`mf/holdings`) — which already embed `last_price`/P&L — so **no paid market-data
+subscription is needed**. There is deliberately **no order placement / trading**
+in this app; it's read-only.
+
+**This feature requires the backend to be running** (the Kite `api_secret` and
+token exchange must stay server-side). On the static GitHub Pages build the
+"Connect Zerodha" button simply doesn't appear.
+
+Setup:
+1. Create an app at [developers.kite.trade](https://developers.kite.trade/) to
+   get an `api_key` and `api_secret`.
+2. Set the app's **Redirect URL** to `<backend-url>/api/kite/callback`
+   (e.g. `http://localhost:8000/api/kite/callback` for local dev).
+3. Add to `backend/.env`:
+   ```
+   KITE_API_KEY=...
+   KITE_API_SECRET=...
+   FRONTEND_ORIGIN=<your frontend url>
+   ```
+4. Run the backend, point the frontend at it (`VITE_API_BASE`), and the
+   "Connect Zerodha" card appears in the builder.
+
+Notes / limitations:
+- Kite access tokens **expire daily** (with 2FA) — you reconnect each day you
+  want to import. The app handles the expiry by prompting a reconnect.
+- Overlap decomposition needs each fund's underlying holdings, which we only
+  have for the ~15 schemes in the seed dataset. Imported holdings that match get
+  full analysis; others are imported and listed but flagged as "not in dataset".
+- For split hosting the backend must be served over **HTTPS** (the session
+  cookie is `Secure`).
+
+Endpoints: `/api/kite/status`, `/api/kite/login`, `/api/kite/callback`,
+`/api/kite/portfolio`, `/api/kite/logout`.
+
 ## Extending
 
 - Swap `backend/app/data/funds.json` for a scraper/loader that pulls live

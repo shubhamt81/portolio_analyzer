@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv()
 
-from .routers import funds, insights, portfolio  # noqa: E402
+from .routers import funds, insights, kite, portfolio  # noqa: E402
 
 app = FastAPI(title="Portfolio Overlap Analyzer", version="0.1.0")
 
@@ -23,6 +23,7 @@ app.add_middleware(
 app.include_router(funds.router, prefix="/api")
 app.include_router(portfolio.router, prefix="/api")
 app.include_router(insights.router, prefix="/api")
+app.include_router(kite.router, prefix="/api")
 
 
 @app.get("/api/health")

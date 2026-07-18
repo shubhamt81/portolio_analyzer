@@ -7,3 +7,7 @@ frontend/dist/
 frontend/*.tsbuildinfo
 .claude/settings.local.json
 .DS_Store
+
+# local env overrides
+frontend/.env.local
+frontend/.env*.local
