@@ -16,6 +16,8 @@ import {
   kiteLoginUrl,
   kiteStatus,
 } from "./api";
+import { importKiteHoldings } from "./kiteImport";
+import { SAMPLE_EQUITY, SAMPLE_MF } from "./data/sampleKiteHoldings";
 import type {
   AnalyzeResponse,
   Fund,
@@ -96,6 +98,31 @@ export default function App() {
       setError(e.message || "Could not start Zerodha login.");
       setKiteLoading(false);
     }
+  };
+
+  const handlePreviewKite = () => {
+    // Client-side demo: run sample Zerodha holdings through the real mapping
+    // pipeline so the import is visible with no backend / no credentials.
+    const p = importKiteHoldings(SAMPLE_EQUITY, SAMPLE_MF);
+    const fundSel = p.funds.map((f) => ({
+      fundId: f.fundId,
+      allocationPercent: f.allocationPercent,
+    }));
+    const stockSel = p.stocks.map((s) => ({
+      symbol: s.symbol,
+      allocationPercent: s.allocationPercent,
+    }));
+    setImported({ funds: fundSel, stocks: stockSel, nonce: Date.now() });
+    const unmatched = p.unmatchedFunds.length + p.unmatchedStocks.length;
+    setKiteNote(
+      `Sample Zerodha portfolio imported (demo) — ${fundSel.length} funds + ` +
+        `${stockSel.length} stocks, ${p.coveragePercent}% of ₹` +
+        `${p.totalValue.toLocaleString("en-IN")}. ` +
+        (unmatched
+          ? `${unmatched} holding(s) not in our dataset were skipped.`
+          : "")
+    );
+    handleAnalyze(fundSel, stockSel, p.totalValue);
   };
 
   const importFromKite = async () => {
@@ -195,6 +222,7 @@ export default function App() {
             loading: kiteLoading,
             note: kiteNote,
             onConnect: handleConnectKite,
+            onPreview: handlePreviewKite,
           }}
           imported={imported}
         />
