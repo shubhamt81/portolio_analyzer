@@ -9,6 +9,7 @@ interface KiteConfig {
   loading: boolean;
   note: string | null;
   onConnect: () => void;
+  onPreview: () => void;
 }
 
 interface Props {
@@ -241,19 +242,26 @@ export default function PortfolioBuilder({
               </div>
             </div>
           </div>
-          <button
-            onClick={kite.onConnect}
-            disabled={kite.loading}
-            className="w-full sm:w-auto shrink-0 rounded-full bg-accent-teal/90 text-base-950 font-semibold px-5 py-2.5 text-sm hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:hover:scale-100"
-          >
-            {kite.loading
-              ? "Working…"
-              : !kite.configured
-              ? "How to enable"
-              : kite.connected
-              ? "Re-import holdings"
-              : "Connect Zerodha"}
-          </button>
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto shrink-0">
+            <button
+              onClick={kite.onPreview}
+              disabled={kite.loading}
+              className="w-full sm:w-auto rounded-full bg-accent-teal/90 text-base-950 font-semibold px-5 py-2.5 text-sm hover:scale-105 active:scale-95 transition-transform disabled:opacity-50 disabled:hover:scale-100"
+            >
+              {kite.loading ? "Working…" : "Preview with sample data"}
+            </button>
+            <button
+              onClick={kite.onConnect}
+              disabled={kite.loading}
+              className="w-full sm:w-auto rounded-full border border-base-600 text-base-200 font-semibold px-5 py-2.5 text-sm hover:border-base-400 active:scale-95 transition-all disabled:opacity-50"
+            >
+              {!kite.configured
+                ? "How to enable live"
+                : kite.connected
+                ? "Re-import holdings"
+                : "Connect Zerodha"}
+            </button>
+          </div>
         </div>
       )}
 
